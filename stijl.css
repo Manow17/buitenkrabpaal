@@ -1,0 +1,142 @@
+/* Buitenkrabpaal: opmaak als een gedrukte bouwhandleiding */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#141614);--ink:light-dark(#151615,#eeefeb);--grijs:light-dark(#5a5d5a,#a9ada8);
+--lijn:light-dark(#151615,#eeefeb);--haar:light-dark(#c9ccc8,#3d413d);--vlak:light-dark(#f1f2f0,#222522);
+--groen:light-dark(#274e3c,#8fc1a8);--opgroen:light-dark(#ffffff,#10140f);--hout:light-dark(#ffffff,#1b1e1b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:50px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Bahnschrift,"DIN Alternate","DIN 2014","D-DIN","Roboto Condensed","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--groen);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--groen);outline-offset:2px}
+.blad{max-width:1240px;margin:0 auto;padding-inline:max(20px,4vw)}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:700;text-wrap:balance}
+h1{font-size:clamp(38px,5.4vw,52px)}
+h2{font-size:clamp(29px,3.6vw,40px)}
+h3{font-size:21px;line-height:1.2}
+p{margin:0 0 .8em;max-width:66ch}
+p:last-child{margin-bottom:0}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:8px 14px 8px 0;border-top:1px solid var(--haar);font-weight:400}
+th{color:var(--grijs)}
+thead th{border-top:0;border-bottom:2px solid var(--lijn);font-size:15px}
+td.g{text-align:right;padding-right:0;white-space:nowrap}
+
+/* kop */
+.kop{padding-top:clamp(24px,4vw,48px)}
+.kop .rij{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(24px,4vw,56px);align-items:start}
+.kop p{margin-top:16px}
+.feiten{margin-top:22px}
+.feiten th{width:44%}
+video{display:block;width:100%;aspect-ratio:16/9;background:#151615}
+.hoofdstukken{list-style:none;margin:0;padding:0;columns:4 250px;column-gap:32px;font-variant-numeric:tabular-nums}
+.hoofdstukken li{break-inside:avoid;border-bottom:1px solid var(--haar)}
+.hoofdstukken button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:4em 1fr;width:100%;min-height:44px;align-items:center;cursor:pointer}
+.hoofdstukken button:hover{color:var(--groen);text-decoration:underline;text-underline-offset:3px}
+.hoofdstukken button:focus-visible{outline:3px solid var(--groen)}
+.hoofdstukken time{color:var(--grijs)}
+details{margin-top:28px;border-top:2px solid var(--lijn)}
+summary{min-height:44px;padding:11px 0;font-weight:700;cursor:pointer}
+.onder{font-size:15px;color:var(--grijs);margin-top:10px}
+
+/* inhoud */
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-block:2px solid var(--lijn);margin-top:clamp(28px,4vw,48px)}
+nav .blad{display:flex;gap:28px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:12px 0;min-height:44px}
+nav a:hover{text-decoration:underline;text-decoration-thickness:2px}
+section{padding-block:clamp(36px,5vw,68px);border-bottom:2px solid var(--lijn)}
+section:last-of-type{border-bottom:0}
+.intro{margin:14px 0 28px}
+.videotijd{font-size:16px;font-weight:400;margin-left:12px;white-space:nowrap}
+
+/* tekeningen */
+figure{margin:0}
+figcaption{font-size:15px;color:var(--grijs);margin-top:8px;max-width:66ch}
+.tek{width:100%;display:block;overflow:visible}
+.tek text{font:14px Bahnschrift,"DIN Alternate","D-DIN","Roboto Condensed","Segoe UI",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+.tek .n{font-weight:700}
+.tek .maat{stroke:var(--grijs);stroke-width:1;fill:none}
+.tek .hout{fill:var(--hout);stroke:var(--lijn);stroke-width:1.5;stroke-linejoin:round}
+.tek .stil{fill:var(--vlak);stroke:var(--lijn);stroke-width:1.5}
+.tek .groen{fill:var(--groen);stroke:var(--lijn);stroke-width:1.5;stroke-linejoin:round}
+.tek .leeg{fill:var(--bg);stroke:var(--lijn);stroke-width:1.5;stroke-linejoin:round}
+.tek .gat{fill:var(--ink);stroke:none}
+.tek .dun{stroke:var(--lijn);stroke-width:1;fill:none}
+.tek .streep{stroke:var(--lijn);stroke-width:1.5;fill:none;stroke-dasharray:6 4}
+.tek .raster{stroke:var(--haar);stroke-width:1;fill:none}
+.tek .grond{stroke:var(--lijn);stroke-width:2.5;fill:none}
+.tek .rest{fill:none;stroke:var(--grijs);stroke-width:1;stroke-dasharray:4 4}
+.aanzichten{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,60px)}
+.binnen{margin-top:32px}
+
+/* boodschappen */
+.groep{margin-top:32px;break-inside:auto}
+.groep h3{border-bottom:2px solid var(--lijn);padding-bottom:8px}
+.lijst{list-style:none;margin:0;padding:0}
+.lijst li{border-bottom:1px solid var(--haar);break-inside:avoid}
+.lijst label{display:grid;grid-template-columns:32px 4.2em minmax(0,6fr) minmax(0,5fr);gap:4px 12px;padding:11px 0;cursor:pointer;align-items:start}
+.lijst input{appearance:none;width:22px;height:22px;margin:1px 0 0;border:2px solid var(--lijn);background:var(--bg);display:grid;place-content:center;cursor:pointer}
+.lijst input:checked::after{content:"";width:6px;height:12px;border:solid var(--groen);border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
+.lijst b{font-weight:700;font-variant-numeric:tabular-nums}
+.lijst small{display:block;font-size:15px;color:var(--grijs)}
+.lijst li:has(input:checked) .wat{text-decoration:line-through;text-decoration-color:var(--groen);color:var(--grijs)}
+.waar{font-size:15px;line-height:1.45}
+.slot{color:var(--grijs);border-bottom:1px dashed var(--grijs)}
+.knoppen{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:20px}
+.knoppen button{font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--lijn);border-radius:0;min-height:44px;padding:6px 16px;cursor:pointer}
+.knoppen button:hover{background:var(--ink);color:var(--bg)}
+.tweekol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,5vw,72px)}
+
+/* zagen */
+.zaag{padding-block:20px;border-top:1px solid var(--haar)}
+.zaag:first-of-type{border-top:2px solid var(--lijn)}
+.zaag p{margin:4px 0 14px}
+
+/* stappen */
+.werk{list-style:none;margin:0;padding:0}
+.werk>li{display:grid;grid-template-columns:64px minmax(0,5fr) minmax(0,6fr);gap:14px clamp(18px,3vw,40px);padding-block:28px;border-top:1px solid var(--haar);break-inside:avoid}
+.werk>li:first-child{border-top:2px solid var(--lijn)}
+.nr{font-size:40px;line-height:.95;font-weight:700;color:var(--groen);font-variant-numeric:tabular-nums}
+.werk h3{margin-bottom:10px}
+.maten{margin-top:14px;font-size:16px}
+.maten td{padding-block:5px}
+.maten td:last-child{text-align:right;padding-right:0;white-space:nowrap}
+.pas{border-top:2px solid var(--groen);border-bottom:2px solid var(--groen);padding:10px 0;margin-top:14px;max-width:66ch}
+.pas b{color:var(--groen)}
+.beeld img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;background:var(--vlak)}
+.beeld.ontbreekt{border:1px dashed var(--grijs);aspect-ratio:3/2;display:grid;place-content:center;text-align:center;padding:16px;color:var(--grijs);font-size:15px}
+.beeld.ontbreekt img,.beeld.ontbreekt figcaption{display:none}
+.beeld.ontbreekt::after{content:"Beeld volgt: " attr(data-bestand)}
+.regels{margin:0;padding:0;list-style:none}
+.regels li{border-top:1px solid var(--haar);padding:12px 0;max-width:none}
+.regels b{display:block}
+footer{border-top:2px solid var(--lijn);padding-block:28px 48px;font-size:16px}
+
+@media(max-width:860px){
+.kop .rij,.werk>li{grid-template-columns:minmax(0,1fr)}
+.werk>li{grid-template-columns:48px minmax(0,1fr)}
+.werk>li>:nth-child(3){grid-column:1/-1}
+.nr{font-size:32px}
+.kop .rij>div:last-child{grid-row:1/2;grid-column:1}
+.kop .rij>div:first-child{grid-row:2/3;grid-column:1}
+}
+@media(max-width:640px){
+body{font-size:16px}
+.aanzichten,.tweekol{grid-template-columns:minmax(0,1fr)}
+.lijst label{grid-template-columns:28px 2.2em minmax(0,1fr)}
+.waar{grid-column:3}
+nav .blad{gap:22px}
+}
+@media print{
+:root,:root[data-theme]{color-scheme:light}
+body{font-size:10.5pt}
+nav,.knoppen,video,details,.videotijd,.geenprint{display:none}
+section{padding-block:0 18pt;border:0;break-before:page}
+.kop .rij{grid-template-columns:minmax(0,1fr)}
+.lijst label{grid-template-columns:22pt 40pt 6fr 5fr;padding:5pt 0}
+.waar{grid-column:auto}
+.werk>li{grid-template-columns:36pt minmax(0,5fr) minmax(0,5fr);padding-block:12pt}
+.nr{font-size:22pt}
+}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
